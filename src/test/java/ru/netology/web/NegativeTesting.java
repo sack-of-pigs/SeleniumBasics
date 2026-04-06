@@ -10,6 +10,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class NegativeTesting {
@@ -43,6 +44,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='name'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub")).getText().trim();
+        assertEquals("Поле обязательно для заполнения", actualText);
     }
 
     @Test
@@ -51,6 +54,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='name'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub")).getText().trim();
+        assertEquals("Имя и Фамилия указаные неверно. Допустимы только русские буквы, пробелы и дефисы.", actualText);
     }
 
     @Test
@@ -59,6 +64,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='name'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub")).getText().trim();
+        assertEquals("Имя и Фамилия указаные неверно. Допустимы только русские буквы, пробелы и дефисы.", actualText);
     }
 
     @Test
@@ -67,6 +74,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='name'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub")).getText().trim();
+        assertEquals("Имя и Фамилия указаные неверно. Допустимы только русские буквы, пробелы и дефисы.", actualText);
     }
 
     @Test
@@ -75,6 +84,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='name'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='name'] .input__sub")).getText().trim();
+        assertEquals("Поле обязательно для заполнения", actualText);
     }
 
     //Проверки поля "Телефон"
@@ -85,6 +96,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub")).getText().trim();
+        assertEquals("Поле обязательно для заполнения", actualText);
     }
 
     @Test
@@ -93,14 +106,18 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("00000000000");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub")).getText().trim();
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", actualText);
     }
 
     @Test
     void testPhoneWithLetters() {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
-        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("абв12345678");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+000000абв00");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub")).getText().trim();
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", actualText);
     }
 
     @Test
@@ -109,6 +126,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+000000");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub")).getText().trim();
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", actualText);
     }
 
     @Test
@@ -117,6 +136,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+0000000000000000");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub")).getText().trim();
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", actualText);
     }
 
     @Test
@@ -125,6 +146,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+0 000 000 00 00");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub")).getText().trim();
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", actualText);
     }
 
     @Test
@@ -133,6 +156,8 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+0(000)000-00-00");
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone'].input_invalid")).isDisplayed());
+        String actualText = driver.findElement(By.cssSelector("[data-test-id='phone'] .input__sub")).getText().trim();
+        assertEquals("Телефон указан неверно. Должно быть 11 цифр, например, +79012345678.", actualText);
     }
 
     //Тесты для чекбокса
@@ -147,5 +172,6 @@ public class NegativeTesting {
         }
         driver.findElement(By.className("button")).click();
         assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
+        //нет проверок по тексту, потому что текст не меняется, только цвет
     }
 }
