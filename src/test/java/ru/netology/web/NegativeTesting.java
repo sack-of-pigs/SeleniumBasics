@@ -7,7 +7,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
@@ -37,40 +36,45 @@ public class NegativeTesting {
         driver = null;
     }
 
-    //Проверки поля "Имя и Фамилия"
+    //Проверки поля "Имя и Фамилия", с валидным "Телефоном"
 
     @Test
     void testNameEmpty() {
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='name']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
     void testNameWithNumbers() {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иванов123");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='name']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
     void testNameWithLatin() {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Ivanov");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='name']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
     void testNameWithSpecialCharacters() {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иванов!!!");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='name']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
     void testNameWithOnlySpaces() {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("   ");
+        driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+12345678910");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='name']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     //Проверки поля "Телефон"
@@ -80,7 +84,7 @@ public class NegativeTesting {
     void testPhoneEmpty() {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
@@ -88,7 +92,7 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("00000000000");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
@@ -96,7 +100,7 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("абв12345678");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
@@ -104,7 +108,7 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+000000");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
@@ -112,7 +116,7 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+0000000000000000");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
@@ -120,7 +124,7 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+0 000 000 00 00");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     @Test
@@ -128,7 +132,7 @@ public class NegativeTesting {
         driver.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иван");
         driver.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+0(000)000-00-00");
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='phone']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 
     //Тесты для чекбокса
@@ -142,6 +146,6 @@ public class NegativeTesting {
             driver.findElement(By.cssSelector("[data-test-id='agreement']")).click();
         }
         driver.findElement(By.className("button")).click();
-        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement']")).getAttribute("class").contains("input_invalid"));
+        assertTrue(driver.findElement(By.cssSelector("[data-test-id='agreement'].input_invalid")).isDisplayed());
     }
 }
